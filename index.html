@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoMo Viện Phí — Demo</title>
+<style>
+:root{--pink:#ffe5f1;--magenta:#a50068;--deep:#4b1737;--yellow:#ffe27a;--line:#e9a5ca;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--pink);font-family:Arial,Helvetica,sans-serif;color:var(--deep)}
+main{max-width:520px;margin:auto;min-height:100vh;padding:22px 18px 34px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{font-weight:900;color:var(--magenta);font-size:25px;letter-spacing:-1px}.tag{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 10px}
+h1{font-size:28px;line-height:1.16;margin:12px 0 8px}p{line-height:1.5}.sub{margin:0 0 20px}
+.panel{background:white;border:3px solid var(--magenta);border-radius:24px;padding:20px;margin:12px 0;box-shadow:0 5px 0 #8d0058}
+label{display:block;font-weight:700;color:var(--magenta);margin:12px 0 7px}
+input,select{width:100%;padding:15px;border:2px solid var(--line);border-radius:15px;font-size:16px;background:white;color:var(--deep)}
+button{width:100%;border:0;border-radius:99px;padding:16px 18px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
+.primary{background:var(--magenta);color:white;box-shadow:0 5px 0 #700047}.secondary{background:white;color:var(--magenta);border:2px solid var(--magenta);box-shadow:0 4px 0 #700047}
+.note{background:var(--yellow);border:2px solid var(--deep);border-radius:16px;padding:13px;font-weight:700;margin-top:16px}
+.step{display:none}.step.active{display:block}.billrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.billrow.total{font-size:20px;color:var(--magenta);font-weight:900;border:0}
+.small{font-size:13px;color:#79566b}.success{text-align:center;padding-top:32px}.check{font-size:64px;color:var(--magenta)}
+.qrbox{text-align:center;background:#fff;border-radius:18px;padding:14px;margin-top:14px}.qrbox img{width:210px;max-width:100%}
+footer{margin-top:auto;text-align:center;font-size:12px;color:#79566b;padding-top:30px}
+button:focus,input:focus,select:focus{outline:3px solid #d94b9e;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">MoMo</div><div class="tag">TRẢI NGHIỆM DEMO</div></header>
+<section id="home" class="step active">
+<h1>Chào bạn nha!<br>Đóng viện phí ngay trên điện thoại cho nhẹ người ✦</h1>
+<p class="sub">Không cần xếp hàng thu ngân nữa, ngồi cạnh người thân vẫn trả được.</p>
+<div class="panel">
+<label for="hospital">Bệnh viện</label>
+<select id="hospital"><option>Bệnh viện Đối tác (Demo)</option><option>Bệnh viện Quốc tế (Demo)</option></select>
+<label for="patient">Mã bệnh nhân</label><input id="patient" value="BN2026122001" placeholder="Nhập mã bệnh nhân">
+<button class="primary" onclick="loadDemo()">Quét QR hóa đơn</button>
+<button class="secondary" onclick="loadDemo()">Nhập mã bệnh nhân</button>
+<div class="qrbox"><strong>QR hóa đơn mẫu để quét thử</strong><br><img src="qr_hoa_don_demo.png" alt="QR hóa đơn demo"><div class="small">Mở camera/ứng dụng quét QR để xem dữ liệu hóa đơn mẫu.</div></div>
+</div>
+<div class="note">Prototype minh họa quy trình thanh toán viện phí — không kết nối bệnh viện hoặc cổng thanh toán thật.</div>
+</section>
+<section id="confirm" class="step">
+<h1>Check kỹ rồi bấm xác nhận nha!</h1>
+<div class="panel">
+<strong style="color:var(--magenta)">Hóa đơn viện phí</strong>
+<div class="billrow"><span>Khám bệnh</span><b>150.000 đ</b></div>
+<div class="billrow"><span>Xét nghiệm máu</span><b>250.000 đ</b></div>
+<div class="billrow"><span>Bảo hiểm lo</span><b>100.000 đ</b></div>
+<div class="billrow total"><span>Bạn trả</span><span>300.000 đ</span></div>
+<label>Chọn nguồn tiền</label>
+<select id="method"><option>Ví MoMo (mô phỏng)</option><option>Tài khoản ngân hàng liên kết</option><option>Thẻ tín dụng</option></select>
+<button class="primary" onclick="pay()">Xác nhận thanh toán</button>
+<button class="secondary" onclick="go('home')">Quay lại</button>
+</div>
+<p class="small">Số tiền và dịch vụ chỉ là dữ liệu giả lập phục vụ trình diễn.</p>
+</section>
+<section id="done" class="step success">
+<div class="check">✓</div><h1>Xong rồi nè!</h1><p>Hóa đơn điện tử đã nằm gọn trong MoMo</p>
+<div class="panel" style="text-align:left">
+<div class="billrow"><b>Mã hóa đơn</b><span>BV-demo-20261220-001</span></div>
+<div class="billrow total"><b>Số tiền</b><span>300.000 đ</span></div>
+</div>
+<div class="note">Giờ thì ở lại bên người thương nha ✦</div>
+<button class="primary" onclick="alert('Đây là hóa đơn điện tử minh họa, không có giá trị thanh toán.')">Xem hóa đơn điện tử</button>
+<button class="secondary" onclick="go('home')">Về trang chủ</button>
+</section>
+<footer>MoMo Viện Phí · Giao diện prototype theo mockup người dùng cung cấp</footer>
+</main>
+<script>
+function go(id){document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function loadDemo(){document.getElementById('patient').value='BN2026122001';go('confirm')}
+function pay(){go('done')}
+</script>
+</body></html>
